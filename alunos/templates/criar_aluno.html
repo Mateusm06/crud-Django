@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" integrity="sha512-jnSuA4Ss2PkkikSOLtYs8BlYIeeIK1h99ty4YfvRPAlzr377vr3CXDb7sb7eEEBYjDtcYj+AjBH3FLv5uSJuXg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+    <div class="container">
+        <form action="{% url 'criar_aluno' %}" method="post"> {% csrf_token %}
+          <br><br>
+            <label for="">Nome:</label>
+            <input type="text" placeholder="Digite seu nome aqui" name="nome" class="form-control">
+            <br>
+            <label for="">Email:</label>
+            <input type="email" placeholder="Digite seu email aqui" name="email" class="form-control">
+            <br>
+            <input type="submit" value="Cadastrar Aluno" class="btn btn-success">
+        </form>
+        <hr>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Nome</th>
+      <th scope="col">Email</th>
+      <th scope="col">Deletar</th>
+    </tr>
+  </thead>
+  <tbody>
+    {%  for aluno in alunos %}
+    <tr>
+      <td>{{aluno.nome}}</td>
+      <td>{{aluno.email}}</td>
+      <td><a href="" class="btn btn-danger">Deletar</a></td>
+    <tr>
+      {% endfor %}
+
+  </tbody>
+</table>
+
+
+    </div>
+  </body>
+</html>
