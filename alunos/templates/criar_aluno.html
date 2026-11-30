@@ -25,16 +25,29 @@
     <tr>
       <th scope="col">Nome</th>
       <th scope="col">Email</th>
+      <th scope="col">Atualizar</th>
       <th scope="col">Deletar</th>
     </tr>
   </thead>
   <tbody>
     {%  for aluno in alunos %}
     <tr>
-      <td>{{aluno.nome}}</td>
-      <td>{{aluno.email}}</td>
-      <td><a href="" class="btn btn-danger">Deletar</a></td>
-    <tr>
+      <form action="{% url 'atualizar_aluno' aluno.id %}" method="POST">{% csrf_token %}
+      <td>
+        <input type="text" name="nome" value="{{aluno.nome}}" class="form-control">
+      </td>
+      <td>
+        <input type="text" name="email" value="{{aluno.email}}" class="form-control">
+      </td>
+      <td>
+        <input  type="submit" value="Atualizar Perfil" class="btn btn-primary">
+      </td>
+      </form>
+      
+      <td>
+        <a href="{% url 'deletar_aluno' aluno.id %}" class="btn btn-danger">Deletar</a>
+      </td>
+    </tr>
       {% endfor %}
 
   </tbody>
